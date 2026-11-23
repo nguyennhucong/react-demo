@@ -7,9 +7,9 @@ class MYComponents extends React.Component {
 
     state = {
         listUser: [
-            {name: 'cong.nguyen', age: '35', address: 'HN1'},
-            {name: 'cong1.nguyen', age: '36', address: 'HN2'},
-            {name: 'cong2.nguyen', age: '37', address: 'HN3'},
+            {id: 1, name: 'cong.nguyen', age: '35', address: 'HN1'},
+            {id: 2, name: 'cong1.nguyen', age: '36', address: 'HN2'},
+            {id: 3, name: 'cong2.nguyen', age: '37', address: 'HN3'},
         ]
     }
 
@@ -19,6 +19,14 @@ class MYComponents extends React.Component {
         });
     }
 
+    handeDeleteUser = (userId) => {
+        let currentListUser = this.state.listUser;
+        currentListUser = currentListUser.filter(item => item.id !== userId);
+        this.setState({
+            listUser: currentListUser
+        });
+    }   
+
     render() {
         return (
             <div>
@@ -27,6 +35,7 @@ class MYComponents extends React.Component {
                 />
                 <br />
                 <DisplayInfo 
+                    handleDeleteUser = {this.handeDeleteUser}
                     listUser={this.state.listUser}
                 />
             </div>
