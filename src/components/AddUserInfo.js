@@ -1,45 +1,46 @@
 import React from "react";
+import { useState } from "react";
 
-class UserInfo extends React.Component {
-        state = {
-        name: '',
-        address: 'HN',
-        age: ''
-    };
-    
-    handelOnMouseOver = (event) => {
-        this.setState({ name: event.target.value });
+const UserInfo = (props) => {
+    const [name, setName] = useState('');
+    const [age, setAge] = useState('');
+    const [address, setAddress] = useState('');
+
+    const handelOnMouseOver = (event) => {
+        setName(event.target.value);
     }
 
-    handelOnsubmit = (event) => {
+    const handelOnsubmit = (event) => {
+        console.log('>>> check data: ', name, age, address);
         event.preventDefault();
-        this.props.handleAddNewUser({
+        props.handleAddNewUser({
             id: Math.floor(Math.random() * 1001),
-            name: this.state.name,
-            age: this.state.age,
-            address: this.state.address
+            name: name,
+            age: age,
+            address: address
         })
-        
+        setName('');
+        setAge('');
+        setAddress('');
     }
-    render() {
-        return (
+
+    return (
             <div>
-                My name is {this.state.name}, I am {this.state.age} years old and I live in {this.state.address}.
-                
-                <form onSubmit={(event) => this.handelOnsubmit(event)}>
+                My name is {name}, I am {age} years old and I live in {address}.
+
+                <form onSubmit={handelOnsubmit}>
                     <input 
-                        value={this.state.name}
-                        type="text" 
-                        onChange={(event) => this.handelOnMouseOver(event)} 
-                    />
+                         value={name}
+                         type="text" 
+                         onChange={handelOnMouseOver} 
+                     />
+                     <input value={age} type="number" onChange={(e) => setAge(e.target.value)} />
+                    <input value={address} type="text" onChange={(e) => setAddress(e.target.value)} />
                     <button>Submit</button>
-                </form>
-            </div>    
-
-            
+                 </form>
+            </div>
         );
-
     }
-}
+
 
  export default UserInfo;   
